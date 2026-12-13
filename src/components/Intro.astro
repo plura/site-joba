@@ -4,20 +4,42 @@
  * page can import it. It plays once and then fires "intro:done" (bubbles); what happens next (fade, slide up) is the
  * host page's choice. Dispatch "intro:play" on it to play again.
  */
-import { nw, ui } from '../i18n/ui';
+import { MONTHS, nw, ui } from '../i18n/ui';
+import logo from '../assets/joba-logo-inverse.svg?raw';
 
 interface Props { lines?: readonly string[]; note?: string }
-const { lines = ui.intro.lines, note = ui.hero.support } = Astro.props;
+const { lines = ui.intro.lines, note = ui.intro.note } = Astro.props;
+
+// the shapes come from the brand logo file as they are: O frame, then J, B and A
+const [frame, ...letters] = Array.from(logo.matchAll(/ d="([^"]+)"/g), match => match[1]);
+const rows = [23.56, 44.88, 66.2];
 ---
 
 <section class="intro" data-theme="dark">
-  <img class="intro__logo" src="/brand/logo-intro-dark.svg" alt="JOBA" width="768" height="232" />
+  <svg class="intro__logo" viewBox="-2 -2 375.1 104" role="img" aria-label="JOBA">
+    <g data-grid>
+      {MONTHS.map((month, index) => (
+        <g data-cell>
+          <rect y={rows[Math.floor(index / 4)]} width="11.66" height="10.23" rx="5.115" fill="#fbfbfa" fill-opacity="0.16" />
+          <text y={rows[Math.floor(index / 4)] + 5.3} fill="#fbfbfa" opacity="0">{month}</text>
+        </g>
+      ))}
+      <path data-frame fill="#fbfbfa" fill-rule="evenodd" d={frame} />
+      <line data-bar x1="111.06" x2="131.34" y1="28.68" y2="28.68" stroke="#ff5b2e" stroke-linecap="round" stroke-width="9.72" />
+      <line data-bar x1="126.32" x2="146.6" y1="50" y2="50" stroke="#ff5b2e" stroke-linecap="round" stroke-width="9.72" />
+      <line data-bar x1="141.58" x2="161.86" y1="71.32" y2="71.32" stroke="#ff5b2e" stroke-linecap="round" stroke-width="9.72" />
+    </g>
+    {letters.map(d => <path data-letter fill="#fbfbfa" fill-rule="evenodd" d={d} />)}
+  </svg>
   <p class="intro__lines">
-    {lines.map((line, index) => <span data-intro-text style={`--index: ${index}`}>{nw(line)}</span>)}
+    {lines.map((line, index) => {
+      const [first, ...rest] = line.split(' ');
+      return <span><span data-intro-text style={`--index: ${index}`}><span>{first}</span> <span>{nw(rest.join(' '))}</span></span></span>;
+    })}
   </p>
   <p class="intro__note" data-intro-text>{nw(note)}</p>
 </section>
-<noscript><style is:inline>[data-intro-text] { opacity: 1 !important; }</style></noscript>
+<noscript><style is:inline>[data-intro-text] { opacity: 1 !important; } .intro__logo { visibility: visible !important; } .intro__logo [data-cell] { display: none; }</style></noscript>
 
 <style>
   .intro {
@@ -26,29 +48,49 @@ const { lines = ui.intro.lines, note = ui.hero.support } = Astro.props;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: var(--space-6);
+    gap: var(--space-7);
     padding: var(--space-7) var(--space-5);
     background: var(--color-bg);
     color: var(--color-text);
     text-align: center;
+    overflow: hidden;
   }
-  .intro__logo { width: min(100%, 760px); height: auto; }
+  .intro__logo { width: min(78%, 560px); height: auto; overflow: visible; visibility: hidden; }
+  .intro__logo text { font-size: 5.4px; font-weight: var(--weight-semibold, 600); text-anchor: middle; dominant-baseline: central; }
   .intro p { margin: 0; }
   .intro__lines {
-    font-size: clamp(24px, 7.6vw, 88px);
+    width: 100%;
+    max-width: 1400px;
+    /* the script fits the longest line to the width; this is the size without it */
+    font-size: clamp(30px, 8.4vw, 118px);
     font-stretch: var(--width-display);
     font-weight: var(--weight-bold);
-    line-height: var(--leading-tight);
-    letter-spacing: -0.01em;
+    line-height: 1;
+    letter-spacing: -0.02em;
   }
-  .intro__lines span { display: block; }
-  .intro__note { font-size: clamp(18px, 2.2vw, 26px); color: var(--color-text-soft); }
+  /* the outer span is the mask each line rises through */
+  .intro__lines > span { display: block; overflow: hidden; padding-block: 0.04em 0.16em; margin-bottom: -0.1em; }
+  .intro__lines [data-intro-text] { display: inline-block; }
+  /* the global "text-wrap: pretty" on spans would let a sentence break on its own */
+  .intro__lines [data-intro-text], .intro__lines [data-intro-text] > span { text-wrap: nowrap; }
+  .intro__note { font-size: clamp(18px, 2.6vw, 32px); font-weight: var(--weight-medium); color: var(--color-text-soft); }
+  @media (width <= 600px) {
+    .intro { padding-inline: var(--space-4); }
+    .intro__lines { font-stretch: 100%; }
+    /* on phones the first sentence takes two rows, so the type can be bigger;
+       the second stays whole so no word is left alone on the last row */
+    .intro__lines > span:first-child [data-intro-text] > span { display: block; }
+  }
 
-  /* the logo finishes at about 4.9 s; the lines start as its cells leave */
+  /* the logo is complete at about 4.3 s; the lines start as its cells leave */
   [data-intro-text] { opacity: 0; }
-  .is-playing [data-intro-text] { animation: intro-rise 700ms var(--ease-out) forwards; }
-  .is-playing .intro__lines span { animation-delay: calc(4.4s + var(--index) * 350ms); }
+  .is-playing [data-intro-text] { animation: intro-rise var(--duration-shift) var(--ease-out) forwards; }
+  .is-playing .intro__lines [data-intro-text] { animation-name: intro-reveal; animation-delay: calc(4.2s + var(--index) * 450ms); }
   .is-playing .intro__note { animation-delay: 5.5s; }
+  @keyframes intro-reveal {
+    from { opacity: 1; transform: translateY(115%); }
+    to { opacity: 1; transform: none; }
+  }
   @keyframes intro-rise {
     from { opacity: 0; transform: translateY(0.5em); }
     to { opacity: 1; transform: none; }
@@ -60,18 +102,29 @@ const { lines = ui.intro.lines, note = ui.hero.support } = Astro.props;
 </style>
 
 <script>
-  for (const intro of document.querySelectorAll<HTMLElement>('.intro')) {
-    const logo = intro.querySelector<HTMLImageElement>('.intro__logo')!;
-    const source = logo.getAttribute('src')!;
-    // the lines wait for the logo, so both start together
-    const start = () => logo.decode().catch(() => {}).then(() => intro.classList.add('is-playing'));
+  import { createStage } from '../scripts/intro-stage';
 
-    intro.querySelector('.intro__note')!.addEventListener('animationend', () => {
-      intro.dispatchEvent(new CustomEvent('intro:done', { bubbles: true }));
+  /** Sizes the big lines so the longest one fills the width, without pushing the note off the screen. */
+  const fit = (intro: HTMLElement) => {
+    const block = intro.querySelector<HTMLElement>('.intro__lines')!;
+    block.style.fontSize = '100px';
+    const widest = Math.max(...Array.from(block.querySelectorAll<HTMLElement>('[data-intro-text]'), line => line.offsetWidth));
+    const size = Math.min((100 * block.clientWidth) / widest, innerHeight * (innerWidth <= 600 ? 0.1 : 0.19), 168);
+    block.style.fontSize = `${Math.floor(size)}px`;
+  };
+
+  for (const intro of document.querySelectorAll<HTMLElement>('.intro')) {
+    document.fonts.ready.then(() => fit(intro));
+    addEventListener('resize', () => fit(intro));
+    intro.addEventListener('intro:fit', () => fit(intro));
+    const stage = createStage(intro);
+    const start = () => document.fonts.ready.then(() => {
+      intro.classList.add('is-playing');
+      stage.play();
     });
+    intro.querySelector('.intro__note')!.addEventListener('animationend', () => intro.dispatchEvent(new CustomEvent('intro:done', { bubbles: true })));
     intro.addEventListener('intro:play', () => {
       intro.classList.remove('is-playing');
-      logo.src = `${source}?play=${Date.now()}`; // a new address restarts the SVG's own animation
       void intro.offsetWidth;
       start();
     });

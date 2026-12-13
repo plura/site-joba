@@ -10,13 +10,13 @@ export const contactEmail = 'info@joba.pt';
 export const ui = {
   meta: {
     title: 'JOBA · Trabalho sazonal, com data marcada',
-    description: 'Em breve: trabalho sazonal e de curta duração na Grande Lisboa, com datas marcadas.',
+    description: 'Em breve: trabalho sazonal e de curta duração, com datas marcadas.',
     privacyTitle: 'Política de privacidade · JOBA'
   },
   nav: { how: 'Como vai funcionar', cta: 'Avisem-me' },
   hero: {
     title: 'Trabalho sazonal, com data marcada.',
-    support: 'Em breve, na Grande Lisboa.',
+    support: 'Em breve.',
     people: 'Procuro trabalho',
     company: 'Preciso de pessoas'
   },
@@ -86,9 +86,13 @@ export const ui = {
     }
   },
   confirmed: { title: 'Inscrição confirmada.', text: 'Avisamos quando a JOBA abrir.' },
-  intro: { lines: ['Trabalho sazonal,', 'com data marcada.'], replay: 'Repetir' },
+  intro: {
+    lines: ['Começa numa data.', 'Acaba noutra.'],
+    note: 'Em breve: trabalho sazonal e de curta duração.',
+    replay: 'Repetir'
+  },
   associations: { text: 'Representa uma associação? Gostaríamos de contar com a vossa associação:' },
-  footer: { area: 'Grande Lisboa', privacy: 'Privacidade' },
+  footer: { area: 'Portugal', privacy: 'Privacidade' },
   notFound: { title: 'Página não encontrada', back: 'Voltar ao início' }
 } as const;
 
