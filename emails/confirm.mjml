@@ -1,4 +1,4 @@
-<!-- Confirmation to whoever signed up; texts come from scripts/build-emails.mjs. -->
+<!-- Double opt-in e-mail, stored in Brevo as a template; {{ params.DOIurl }} is filled by Brevo. -->
 <mjml>
   <mj-head>
     <mj-title>[[subject]]</mj-title>
@@ -14,7 +14,8 @@
         <mj-image src="[[site]]/email/joba-logo.png" alt="JOBA" href="[[site]]" width="112px" align="left" padding="0 0 32px" />
         <mj-text font-size="24px" font-weight="bold" line-height="1.25">[[title]]</mj-text>
         <mj-text>[[body]]</mj-text>
-        <mj-text font-size="13px" color="#5B6270" padding="16px 0 0"><a href="[[site]]" style="color:#5B6270;">joba.pt</a></mj-text>
+        <mj-button href="{{ params.DOIurl }}" align="left" background-color="#0E1116" color="#FBFBFA" border-radius="999px" font-size="16px" font-weight="bold" inner-padding="14px 24px" padding="8px 0 16px">[[button]]</mj-button>
+        <mj-text font-size="13px" color="#5B6270" padding="16px 0 0"><a href="[[site]]" style="color:#5B6270;">JOBA</a></mj-text>
       </mj-column>
     </mj-section>
   </mj-body>

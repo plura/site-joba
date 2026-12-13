@@ -1,0 +1,14 @@
+---
+// where Brevo sends people after they click the confirmation link
+import Base from '../layouts/Base.astro';
+import { nw, ui } from '../i18n/ui';
+---
+
+<Base title={`${ui.confirmed.title} · JOBA`} noindex>
+  <main class="wrap text-page">
+    <p><a href="/"><img src="/brand/joba-logo.svg" alt="JOBA" width="115" height="32" /></a></p>
+    <h1>{nw(ui.confirmed.title)}</h1>
+    <p class="lead">{nw(ui.confirmed.text)}</p>
+    <p><a href="/">{ui.notFound.back}</a></p>
+  </main>
+</Base>

@@ -43,6 +43,11 @@ const t = ui.signup;
         <span>{t.consent} <a href="/privacidade/">{t.consentLink}</a>.</span>
       </label>
 
+      <label class="form__consent">
+        <input type="checkbox" name="news" value="yes" />
+        <span>{nw(t.news)} <em>({t.optional})</em></span>
+      </label>
+
       <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-appearance="interaction-only" data-theme="light"></div>
 
       <button type="submit" class="button" data-sending={t.sending}>{t.submit}</button>

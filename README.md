@@ -2,7 +2,7 @@
 
 Página de pré-lançamento da JOBA em [joba.pt](https://joba.pt), com inscrição para aviso de abertura. A aplicação ficará em app.joba.pt, noutro repositório.
 
-Astro (site estático) e um Cloudflare Worker para o formulário, com Turnstile e Resend.
+Astro (site estático) e um Cloudflare Worker para o formulário, com Turnstile e Brevo (lista de contactos com confirmação por e-mail).
 
 ## Trabalhar no projeto
 
@@ -12,7 +12,7 @@ Requer Node (versão em `.nvmrc`).
 npm install
 npm run dev              # site em http://localhost:4321 (sem o formulário)
 cp .dev.vars.example .dev.vars
-npm run preview:worker   # site e formulário; os e-mails são escritos no terminal
+npm run preview:worker   # site e formulário; as inscrições são escritas no terminal
 npm run build            # tem de passar limpo antes de publicar
 ```
 
@@ -22,7 +22,7 @@ npm run build            # tem de passar limpo antes de publicar
 | --- | --- |
 | `src/i18n/ui.ts` | Textos do site (só PT-PT) |
 | `src/pages/privacidade.astro` | Política de privacidade |
-| `worker/` | Envio do formulário |
+| `worker/` | Envio do formulário e ligação à Brevo |
 | `emails/` | E-mails em MJML; os textos das confirmações estão em `scripts/build-emails.mjs` |
 | `src/styles/tokens.css`, `public/brand/` | Cópias de `plura/brand-joba` |
 

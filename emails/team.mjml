@@ -10,7 +10,8 @@
   <mj-body background-color="#F1F2F5" width="600px">
     <mj-section background-color="#FBFBFA" padding="32px">
       <mj-column>
-        <mj-text font-size="20px" font-weight="bold" padding="0 0 16px">Nova inscrição</mj-text>
+        <mj-text font-size="20px" font-weight="bold" padding="0 0 16px">Nova inscrição de empresa</mj-text>
+        <mj-text color="#5B6270">Ainda por confirmar no e-mail enviado ao contacto.</mj-text>
         <mj-text><strong>Tipo:</strong> {{kind}}</mj-text>
         <mj-text><strong>Nome:</strong> {{name}}</mj-text>
         <mj-text><strong>E-mail:</strong> {{email}}</mj-text>
@@ -21,6 +22,7 @@
         <mj-raw>{{/area}}{{#months}}</mj-raw>
         <mj-text><strong>Meses:</strong> {{months}}</mj-text>
         <mj-raw>{{/months}}</mj-raw>
+        <mj-text><strong>Novidades:</strong> {{news}}</mj-text>
       </mj-column>
     </mj-section>
   </mj-body>

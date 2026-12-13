@@ -4,8 +4,8 @@ import { contactEmail, ui } from '../i18n/ui';
 import '../styles/tokens.css';
 import '../styles/global.css';
 
-interface Props { title: string; description?: string }
-const { title, description = ui.meta.description } = Astro.props;
+interface Props { title: string; description?: string; noindex?: boolean }
+const { title, description = ui.meta.description, noindex = false } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const image = new URL('/og.png', Astro.site);
 ---
@@ -17,7 +17,7 @@ const image = new URL('/og.png', Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {ROBOTS_NOINDEX && <meta name="robots" content="noindex, nofollow" />}
+    {(ROBOTS_NOINDEX || noindex) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={url} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_PT" />

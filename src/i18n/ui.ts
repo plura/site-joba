@@ -58,14 +58,14 @@ export const ui = {
       intro: 'Diz-nos quando podes trabalhar.',
       months: 'Em que meses podes trabalhar?',
       area: 'Em que área?',
-      done: 'Ficas na lista. Avisamos-te quando abrirmos.'
+      done: 'Falta um passo. Abre o e-mail que te enviámos e confirma.'
     },
     company: {
       option: 'Sou uma empresa',
       intro: 'Estamos a preparar a JOBA para as épocas altas. Indique as datas de que precisa.',
       months: 'Em que meses precisa de pessoas?',
       area: 'Para que área?',
-      done: 'Ficámos com o seu contacto. Avisamos quando abrirmos.'
+      done: 'Falta um passo. Abra o e-mail que enviámos e confirme.'
     },
     name: 'Nome',
     email: 'E-mail',
@@ -74,6 +74,7 @@ export const ui = {
     optional: 'opcional',
     consent: 'Autorizo o uso destes dados para receber o aviso de abertura, conforme a',
     consentLink: 'política de privacidade',
+    news: 'Também quero receber novidades da JOBA.',
     submit: 'Avisem-me',
     sending: 'A enviar',
     noscript: 'O formulário precisa de JavaScript. Em alternativa, basta escrever para',
@@ -84,6 +85,7 @@ export const ui = {
       limit: 'Demasiados envios seguidos. Vale a pena tentar daqui a um minuto.'
     }
   },
+  confirmed: { title: 'Inscrição confirmada.', text: 'Avisamos quando a JOBA abrir.' },
   associations: { text: 'Representa uma associação? Gostaríamos de contar com a vossa associação:' },
   footer: { area: 'Grande Lisboa', privacy: 'Privacidade' },
   notFound: { title: 'Página não encontrada', back: 'Voltar ao início' }

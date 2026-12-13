@@ -4,21 +4,22 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import mjml2html from 'mjml';
-import { loadEnv } from 'vite';
 
-const env = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
-const site = (env.SITE_URL || 'https://joba.pt').replace(/\/$/, '');
+// stands for the address of the site; the Worker replaces it with the one serving the form
+const ORIGIN = 'https://site.invalid';
 
-const replies = {
+const confirmations = {
   people: {
-    subject: 'Ficas na lista da JOBA',
-    title: 'Ficas na lista.',
-    body: 'Avisamos-te quando abrirmos. Se quiseres que apaguemos os teus dados, basta responder a este e-mail.'
+    subject: 'Confirma o teu e-mail | JOBA',
+    title: 'Falta só um clique.',
+    body: 'Confirma o teu e-mail para entrares na lista de aviso da JOBA. Se não foste tu, ignora esta mensagem.',
+    button: 'Confirmar e-mail'
   },
   company: {
-    subject: 'Ficámos com o seu contacto | JOBA',
-    title: 'Ficámos com o seu contacto.',
-    body: 'Avisamos quando abrirmos. Para que os dados sejam apagados, basta responder a este e-mail.'
+    subject: 'Confirme o seu e-mail | JOBA',
+    title: 'Falta só um clique.',
+    body: 'Confirme o e-mail para ficar na lista de aviso da JOBA. Se não fez este pedido, pode ignorar esta mensagem.',
+    button: 'Confirmar e-mail'
   }
 };
 
@@ -36,20 +37,16 @@ async function compile(name, values) {
   return html;
 }
 
-const out = { team: await compile('team', { site }) };
-for (const [key, reply] of Object.entries(replies)) {
-  out[key] = {
-    subject: reply.subject,
-    html: await compile('reply', { site, ...reply }),
-    text: `${reply.title}\n\n${reply.body}\n\nJOBA\n${site}`
-  };
+const out = { origin: ORIGIN, team: await compile('team', {}), confirm: {} };
+for (const [audience, texts] of Object.entries(confirmations)) {
+  out.confirm[audience] = { subject: texts.subject, html: await compile('confirm', { site: ORIGIN, ...texts }) };
 }
 
 mkdirSync('worker/emails', { recursive: true });
 writeFileSync(
   'worker/emails/templates.ts',
   '/* Generated from emails/*.mjml by scripts/build-emails.mjs. Do not edit. */\n' +
-    'type Reply = { subject: string; html: string; text: string };\n' +
-    `export default ${JSON.stringify(out)} as { team: string; people: Reply; company: Reply };\n`
+    'type Confirmation = { subject: string; html: string };\n' +
+    `export default ${JSON.stringify(out)} as { origin: string; team: string; confirm: { people: Confirmation; company: Confirmation } };\n`
 );
-console.log('emails: team, people, company -> worker/emails/templates.ts');
+console.log('emails: team, confirm (people, company) -> worker/emails/templates.ts');
