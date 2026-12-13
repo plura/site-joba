@@ -46,6 +46,8 @@ em { font-style: normal; color: var(--color-text-muted); }
 .seasons__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--space-7) var(--space-6); margin-block: var(--space-7) var(--space-5); }
 .seasons__list p { margin-bottom: var(--space-3); }
 .seasons__list p span { color: var(--color-text-muted); margin-left: var(--space-2); }
+.seasons__short { margin-block: var(--space-6) 0; }
+.how__hiring { margin-block: var(--space-6) 0; }
 .month-line { display: block; width: 100%; height: auto; }
 .month-line__cell { fill: var(--signature-cell); }
 .month-line__bar { fill: var(--signature-bar); }

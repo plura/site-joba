@@ -25,14 +25,16 @@ export const ui = {
     support: 'E datas que se sabem à partida.',
     note: 'Exemplos de épocas altas.',
     rows: [
-      { name: 'Hotelaria', when: 'junho a setembro', from: 6, to: 9 },
-      { name: 'Esplanadas', when: 'abril a setembro', from: 4, to: 9 },
-      { name: 'Eventos', when: 'maio a outubro', from: 5, to: 10 },
-      { name: 'Comércio no Natal', when: 'novembro e dezembro', from: 11, to: 12 }
-    ]
+      { name: 'Hotelaria e restauração', when: 'junho a setembro', from: 6, to: 9 },
+      { name: 'Eventos', when: 'maio a setembro', from: 5, to: 9 },
+      { name: 'Vindima', when: 'agosto e setembro', from: 8, to: 9 },
+      { name: 'Comércio e logística', when: 'novembro e dezembro', from: 11, to: 12 }
+    ],
+    short: 'E há necessidades de poucos dias, que surgem sem aviso.'
   },
   how: {
     title: 'Como vai funcionar',
+    hiring: 'A contratação é sempre feita pela própria empresa.',
     people: {
       title: 'Se procuras trabalho',
       steps: [
