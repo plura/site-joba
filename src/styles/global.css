@@ -11,7 +11,7 @@
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--color-bg); color: var(--color-text); font: var(--weight-regular) var(--size-text)/var(--leading-text) var(--font-sans); }
 h1, h2, h3 { margin: 0 0 var(--space-4); line-height: var(--leading-title); font-weight: var(--weight-bold); text-wrap: balance; }
-h1 { font-size: clamp(40px, 8vw, 76px); line-height: var(--leading-tight); font-stretch: var(--width-display); }
+h1 { font-size: clamp(min(40px, 10.5vw), 8vw, 76px); line-height: var(--leading-tight); font-stretch: var(--width-display); }
 h2 { font-size: clamp(var(--size-title), 4.5vw, var(--size-display)); font-stretch: var(--width-title); }
 h3 { font-size: var(--size-subtitle); }
 p, li, span, legend { text-wrap: pretty; }
