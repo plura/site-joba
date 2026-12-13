@@ -86,6 +86,7 @@ export const ui = {
     }
   },
   confirmed: { title: 'Inscrição confirmada.', text: 'Avisamos quando a JOBA abrir.' },
+  intro: { lines: ['Trabalho sazonal,', 'com data marcada.'], replay: 'Repetir' },
   associations: { text: 'Representa uma associação? Gostaríamos de contar com a vossa associação:' },
   footer: { area: 'Grande Lisboa', privacy: 'Privacidade' },
   notFound: { title: 'Página não encontrada', back: 'Voltar ao início' }

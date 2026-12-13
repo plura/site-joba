@@ -1,0 +1,80 @@
+---
+/*
+ * Brand intro: the full logo animation (brand-joba, assets/motion) on ink, then the big lines. Self-contained, so any
+ * page can import it. It plays once and then fires "intro:done" (bubbles); what happens next (fade, slide up) is the
+ * host page's choice. Dispatch "intro:play" on it to play again.
+ */
+import { nw, ui } from '../i18n/ui';
+
+interface Props { lines?: readonly string[]; note?: string }
+const { lines = ui.intro.lines, note = ui.hero.support } = Astro.props;
+---
+
+<section class="intro" data-theme="dark">
+  <img class="intro__logo" src="/brand/logo-intro-dark.svg" alt="JOBA" width="768" height="232" />
+  <p class="intro__lines">
+    {lines.map((line, index) => <span data-intro-text style={`--index: ${index}`}>{nw(line)}</span>)}
+  </p>
+  <p class="intro__note" data-intro-text>{nw(note)}</p>
+</section>
+<noscript><style is:inline>[data-intro-text] { opacity: 1 !important; }</style></noscript>
+
+<style>
+  .intro {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-6);
+    padding: var(--space-7) var(--space-5);
+    background: var(--color-bg);
+    color: var(--color-text);
+    text-align: center;
+  }
+  .intro__logo { width: min(100%, 760px); height: auto; }
+  .intro p { margin: 0; }
+  .intro__lines {
+    font-size: clamp(24px, 7.6vw, 88px);
+    font-stretch: var(--width-display);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+    letter-spacing: -0.01em;
+  }
+  .intro__lines span { display: block; }
+  .intro__note { font-size: clamp(18px, 2.2vw, 26px); color: var(--color-text-soft); }
+
+  /* the logo finishes at about 4.9 s; the lines start as its cells leave */
+  [data-intro-text] { opacity: 0; }
+  .is-playing [data-intro-text] { animation: intro-rise 700ms var(--ease-out) forwards; }
+  .is-playing .intro__lines span { animation-delay: calc(4.4s + var(--index) * 350ms); }
+  .is-playing .intro__note { animation-delay: 5.5s; }
+  @keyframes intro-rise {
+    from { opacity: 0; transform: translateY(0.5em); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-intro-text] { opacity: 1; }
+    .is-playing [data-intro-text] { animation: none; }
+  }
+</style>
+
+<script>
+  for (const intro of document.querySelectorAll<HTMLElement>('.intro')) {
+    const logo = intro.querySelector<HTMLImageElement>('.intro__logo')!;
+    const source = logo.getAttribute('src')!;
+    // the lines wait for the logo, so both start together
+    const start = () => logo.decode().catch(() => {}).then(() => intro.classList.add('is-playing'));
+
+    intro.querySelector('.intro__note')!.addEventListener('animationend', () => {
+      intro.dispatchEvent(new CustomEvent('intro:done', { bubbles: true }));
+    });
+    intro.addEventListener('intro:play', () => {
+      intro.classList.remove('is-playing');
+      logo.src = `${source}?play=${Date.now()}`; // a new address restarts the SVG's own animation
+      void intro.offsetWidth;
+      start();
+    });
+    start();
+  }
+</script>

@@ -1,0 +1,24 @@
+---
+// test page for the intro: not linked, not indexed, not in the sitemap
+import Intro from '../components/Intro.astro';
+import Base from '../layouts/Base.astro';
+import { ui } from '../i18n/ui';
+---
+
+<Base title="Intro · JOBA" noindex>
+  <main>
+    <Intro />
+    <p class="wrap replay"><button type="button" class="button button--small" id="replay">{ui.intro.replay}</button></p>
+  </main>
+</Base>
+
+<style>
+  .replay { text-align: center; padding-block: var(--space-5); }
+</style>
+
+<script>
+  document.getElementById('replay')!.addEventListener('click', () => {
+    scrollTo({ top: 0 });
+    document.querySelector('.intro')!.dispatchEvent(new CustomEvent('intro:play'));
+  });
+</script>
