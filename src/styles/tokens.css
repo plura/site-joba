@@ -1,0 +1,86 @@
+/* JOBA Visual System - tokens (draft 0.1.0)
+   Copy this file as it is. Never rebuild values from memory. */
+:root {
+  /* Primitives */
+  --joba-ink: #0E1116;
+  --joba-paper: #FBFBFA;
+  --joba-mist: #F1F2F5;
+  --joba-line: #E4E6EB;
+  --joba-grey-700: #3A404B;
+  --joba-grey-600: #5B6270;
+  --joba-grey-300: #C4C8D0;
+  --joba-orange: #FF5B2E;      /* bars only: logo, signature, progress */
+  --joba-orange-pale: #FFD9CC; /* empty cells on light backgrounds */
+
+  /* Colour roles (light) */
+  --color-bg: var(--joba-paper);
+  --color-surface: var(--joba-mist);
+  --color-border: var(--joba-line);
+  --color-text: var(--joba-ink);
+  --color-text-soft: var(--joba-grey-700);
+  --color-text-muted: var(--joba-grey-600);
+  --color-action: var(--joba-ink);
+  --color-on-action: var(--joba-paper);
+  --color-success: #00775A;    /* provisional */
+  --color-warning: #8A5A00;    /* provisional */
+  --color-danger: #B3261E;     /* provisional */
+
+  /* Signature: 12 months, 4 columns x 3 rows, each bar = 2 months */
+  --signature-bar: var(--joba-orange);
+  --signature-cell: var(--joba-orange-pale);
+  --signature-cell-ratio: 2.54;    /* width / height */
+  --signature-column-gap: 0.74;    /* x cell height */
+  --signature-row-gap: 1.08;       /* x cell height */
+
+  /* Typography */
+  --font-sans: "Mona Sans", system-ui, sans-serif;
+  --width-display: 125%;
+  --width-title: 112%;
+  --width-text: 100%;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 650;
+  --leading-tight: 1.05;
+  --leading-title: 1.2;
+  --leading-text: 1.5;
+
+  /* Space and shape */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --radius-s: 8px; --radius-m: 12px; --radius-l: 20px; --radius-pill: 999px;
+
+  /* Motion (taken from the logo animation tests) */
+  --duration-cell: 380ms;
+  --duration-rise: 450ms;
+  --duration-slide: 550ms;
+  --duration-shift: 700ms;
+  --ease-pop: cubic-bezier(.34, 1.7, .64, 1);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+}
+
+[data-theme="dark"] {
+  --color-bg: var(--joba-ink);
+  --color-surface: rgb(251 251 250 / 6%);
+  --color-border: rgb(251 251 250 / 16%);
+  --color-text: var(--joba-paper);
+  --color-text-soft: var(--joba-grey-300);
+  --color-text-muted: var(--joba-grey-300);
+  --color-action: var(--joba-paper);
+  --color-on-action: var(--joba-ink);
+  --color-success: #3FD1A6;
+  --color-warning: #F2B84B;
+  --color-danger: #FF8A80;
+  --signature-cell: rgb(251 251 250 / 16%);
+}
+
+/* Type scales per medium: caption, text, subtitle, title, display */
+[data-medium="document"] { --size-caption: 13px; --size-text: 16px; --size-subtitle: 18px; --size-title: 26px; --size-display: 48px; }
+[data-medium="app"]      { --size-caption: 12px; --size-text: 15px; --size-subtitle: 18px; --size-title: 26px; --size-display: 34px; }
+[data-medium="slide"]    { --size-caption: 24px; --size-text: 28px; --size-subtitle: 36px; --size-title: 52px; --size-display: 96px; } /* 1920 px canvas */
+[data-medium="social"]   { --size-caption: 32px; --size-text: 40px; --size-subtitle: 56px; --size-title: 80px; --size-display: 112px; } /* 1080 px canvas */
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-cell: 1ms; --duration-rise: 1ms; --duration-slide: 1ms; --duration-shift: 1ms; }
+}

@@ -1,0 +1,37 @@
+// Cloudflare Worker: serves the Astro build (dist/) as static assets; only /api/* runs worker/index.ts (sign-up form).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "site-joba",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "main": "worker/index.ts",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // sign-up form: at most 3 posts per IP per minute (the confirmation goes to any typed address)
+  "ratelimits": [
+    { "name": "SIGNUP_LIMIT", "namespace_id": "2001", "simple": { "limit": 3, "period": 60 } }
+  ],
+  // recipient and sender (a domain verified in Resend); RESEND_API_KEY and TURNSTILE_SECRET are secrets
+  "vars": {
+    "CONTACT_TO": "info@joba.pt",
+    "CONTACT_FROM": "JOBA <info@send.joba.pt>"
+  },
+  // branch previews inherit none of the above: they only log messages (MAIL_DRY_RUN) and use Turnstile's public
+  // test secret, so a preview never e-mails anyone
+  "previews": {
+    "ratelimits": [
+      { "name": "SIGNUP_LIMIT", "namespace_id": "2002", "simple": { "limit": 3, "period": 60 } }
+    ],
+    "vars": {
+      "CONTACT_TO": "info@joba.pt",
+      "CONTACT_FROM": "JOBA <info@send.joba.pt>",
+      "MAIL_DRY_RUN": "1",
+      "TURNSTILE_SECRET": "1x0000000000000000000000000000000AA"
+    }
+  }
+}

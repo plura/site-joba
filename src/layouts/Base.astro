@@ -1,0 +1,46 @@
+---
+import { ROBOTS_NOINDEX } from 'astro:env/server';
+import { contactEmail, ui } from '../i18n/ui';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+interface Props { title: string; description?: string }
+const { title, description = ui.meta.description } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/og.png', Astro.site);
+---
+
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {ROBOTS_NOINDEX && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_PT" />
+    <meta property="og:site_name" content="JOBA" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/brand/joba-symbol.svg" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/svg+xml" href="/brand/joba-symbol-inverse.svg" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/mona-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body data-medium="document">
+    <slot />
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <a href="/" aria-label="JOBA"><img src="/brand/joba-logo.svg" alt="JOBA" width="94" height="26" /></a>
+        <p>{ui.footer.area} · <a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
+        <p><a href="/privacidade/">{ui.footer.privacy}</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

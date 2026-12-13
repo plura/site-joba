@@ -1,0 +1,22 @@
+{
+  "name": "site-joba",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "emails": "node scripts/build-emails.mjs",
+    "build": "npm run emails && astro check && astro build",
+    "preview": "astro preview",
+    "preview:worker": "npm run emails && astro build && wrangler dev",
+    "check": "astro check"
+  },
+  "dependencies": { "astro": "^7.4.13" },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.19.2",
+    "mjml": "^5.4.1",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.164.0"
+  }
+}

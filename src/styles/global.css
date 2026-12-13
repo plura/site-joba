@@ -1,0 +1,112 @@
+/* Layout and components. Colours, type and motion come from tokens.css (copied from brand-joba). */
+@font-face {
+  font-family: "Mona Sans";
+  src: url("/fonts/mona-sans-latin-standard-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font: var(--weight-regular) var(--size-text)/var(--leading-text) var(--font-sans); }
+h1, h2, h3 { margin: 0 0 var(--space-4); line-height: var(--leading-title); font-weight: var(--weight-bold); text-wrap: balance; }
+h1 { font-size: clamp(40px, 8vw, 76px); line-height: var(--leading-tight); font-stretch: var(--width-display); }
+h2 { font-size: clamp(var(--size-title), 4.5vw, var(--size-display)); font-stretch: var(--width-title); }
+h3 { font-size: var(--size-subtitle); }
+p, li, span, legend { text-wrap: pretty; }
+p { margin: 0 0 var(--space-4); }
+a { color: inherit; text-underline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+em { font-style: normal; color: var(--color-text-muted); }
+:focus-visible { outline: 2px solid var(--color-action); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrap { width: min(100% - 2 * var(--space-5), 1040px); margin-inline: auto; }
+.lead { font-size: var(--size-subtitle); color: var(--color-text-soft); }
+.note { color: var(--color-text-muted); font-size: var(--size-caption); }
+
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-5); border: 1px solid var(--color-action); border-radius: var(--radius-pill); background: var(--color-action); color: var(--color-on-action); font: var(--weight-semibold) var(--size-text)/1 var(--font-sans); text-decoration: none; cursor: pointer; }
+.button--ghost { background: transparent; color: var(--color-text); border-color: var(--color-border); }
+.button--small { min-height: 40px; padding: 0 var(--space-4); font-size: var(--size-caption); }
+.button:disabled { opacity: .6; cursor: wait; }
+
+.hero { background: var(--color-bg); color: var(--color-text); }
+.hero__nav { display: flex; align-items: center; gap: var(--space-5); padding-block: var(--space-5); }
+.hero__nav > a:first-child { margin-right: auto; }
+.hero__link { font-size: var(--size-caption); }
+.hero__body { max-width: 900px; padding-block: var(--space-8) var(--space-7); }
+.hero__body > p { font-size: var(--size-subtitle); color: var(--color-text-soft); margin-bottom: var(--space-6); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.hero__signature { width: clamp(150px, 26vw, 254px); margin: 0 0 0 auto; padding-bottom: var(--space-6); box-sizing: content-box; }
+
+.seasons, .how, .signup { padding-block: var(--space-8); }
+.seasons__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--space-7) var(--space-6); margin-block: var(--space-7) var(--space-5); }
+.seasons__list p { margin-bottom: var(--space-3); }
+.seasons__list p span { color: var(--color-text-muted); margin-left: var(--space-2); }
+.month-line { display: block; width: 100%; height: auto; }
+.month-line__cell { fill: var(--signature-cell); }
+.month-line__bar { fill: var(--signature-bar); }
+.month-line text { font-size: 30px; fill: var(--color-text-muted); }
+
+.how { background: var(--color-surface); }
+.how__columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-4); margin-top: var(--space-6); }
+.how__card { background: var(--color-bg); border-radius: var(--radius-l); padding: var(--space-6); }
+.how__card ol { counter-reset: step; }
+.how__card li { counter-increment: step; display: grid; grid-template-columns: 32px 1fr; column-gap: var(--space-3); padding-block: var(--space-4); border-top: 1px solid var(--color-border); }
+.how__card li::before { content: counter(step); grid-row: span 2; font-weight: var(--weight-semibold); color: var(--color-text-muted); }
+.how__card li span { color: var(--color-text-soft); }
+
+.signup__inner { max-width: 720px; }
+/* texts for the other audience are hidden */
+.signup[data-audience="people"] [data-for="company"],
+.signup[data-audience="company"] [data-for="people"] { display: none; }
+.form { display: grid; gap: var(--space-5); margin-top: var(--space-6); }
+.form p { margin: 0; }
+.form__audience { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-pill); background: var(--color-surface); }
+.form__audience label { position: relative; }
+.form__audience input, .form__months input { position: absolute; opacity: 0; pointer-events: none; }
+.form__audience span { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: var(--radius-pill); font-weight: var(--weight-medium); text-align: center; cursor: pointer; }
+.form__audience input:checked + span { background: var(--color-action); color: var(--color-on-action); }
+.form__audience input:focus-visible + span, .form__months input:focus-visible + span { outline: 2px solid var(--color-action); outline-offset: 2px; }
+.form__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--space-4); }
+.signup[data-audience="people"] .field[data-for="company"] { display: none; }
+.field { display: grid; gap: var(--space-2); font-weight: var(--weight-medium); align-content: start; }
+.field em, .form__months em { font-weight: var(--weight-regular); }
+.field input { width: 100%; min-height: 48px; padding: 0 var(--space-4); border: 1px solid var(--joba-grey-300); border-radius: var(--radius-m); background: var(--color-bg); color: var(--color-text); font: var(--weight-regular) 16px var(--font-sans); }
+.form__months { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-1); }
+.form__months legend { padding: 0; font-weight: var(--weight-medium); margin-bottom: var(--space-2); }
+.form__months label { position: relative; }
+.form__months label > span { display: grid; gap: var(--space-2); justify-items: center; padding-block: var(--space-3) var(--space-2); font-size: var(--size-caption); color: var(--color-text-muted); cursor: pointer; }
+.form__months label > span::before { content: ""; width: 100%; height: 12px; border-radius: var(--radius-pill); background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--joba-grey-300); }
+.form__months label > input:checked + span { color: var(--color-text); font-weight: var(--weight-semibold); }
+.form__months label > input:checked + span::before { background: var(--signature-bar); box-shadow: none; }
+.form__consent { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--size-caption); color: var(--color-text-soft); }
+.form__consent input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--color-action); }
+.form .button { justify-self: start; }
+.form__error { color: var(--color-danger); }
+.signup__done { margin-top: var(--space-6); padding: var(--space-6); border-radius: var(--radius-l); background: var(--color-surface); font-size: var(--size-subtitle); }
+.signup__done p { margin: 0; }
+.signup__associations { margin: var(--space-7) 0 0; color: var(--color-text-muted); font-size: var(--size-caption); }
+
+.footer { border-top: 1px solid var(--color-border); padding-block: var(--space-6); font-size: var(--size-caption); color: var(--color-text-muted); }
+.footer__inner { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); align-items: center; }
+.footer__inner > a { margin-right: auto; }
+.footer p { margin: 0; }
+
+.text-page { max-width: 720px; padding-block: var(--space-7); }
+.text-page h1 { font-size: var(--size-display); font-stretch: var(--width-title); margin-top: var(--space-7); }
+.text-page h2 { font-size: var(--size-subtitle); font-stretch: var(--width-text); margin-top: var(--space-6); }
+
+@media (max-width: 640px) {
+  .hero__link { display: none; }
+  .hero__body { padding-block: var(--space-7) var(--space-6); }
+  .form__months { grid-template-columns: repeat(6, 1fr); }
+  .month-line text { font-size: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

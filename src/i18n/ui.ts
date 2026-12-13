@@ -1,0 +1,97 @@
+/*
+ * Every text of the site, in European Portuguese. Tone (brand-joba, docs/voice.md): people looking for work are
+ * addressed with "tu", companies formally, and lines meant for everyone are impersonal. Nothing may suggest that
+ * there are already vacancies.
+ */
+export const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'] as const;
+
+export const contactEmail = 'info@joba.pt';
+
+export const ui = {
+  meta: {
+    title: 'JOBA · Trabalho sazonal, com data marcada',
+    description: 'Em breve: trabalho sazonal e de curta duração na Grande Lisboa, com datas marcadas.',
+    privacyTitle: 'Política de privacidade · JOBA'
+  },
+  nav: { how: 'Como vai funcionar', cta: 'Avisem-me' },
+  hero: {
+    title: 'Trabalho sazonal, com data marcada.',
+    support: 'Em breve, na Grande Lisboa.',
+    people: 'Procuro trabalho',
+    company: 'Preciso de pessoas'
+  },
+  seasons: {
+    title: 'Há trabalho com princípio e fim.',
+    support: 'E datas que se sabem à partida.',
+    note: 'Exemplos de épocas altas.',
+    rows: [
+      { name: 'Hotelaria', when: 'junho a setembro', from: 6, to: 9 },
+      { name: 'Esplanadas', when: 'abril a setembro', from: 4, to: 9 },
+      { name: 'Eventos', when: 'maio a outubro', from: 5, to: 10 },
+      { name: 'Comércio no Natal', when: 'novembro e dezembro', from: 11, to: 12 }
+    ]
+  },
+  how: {
+    title: 'Como vai funcionar',
+    people: {
+      title: 'Se procuras trabalho',
+      steps: [
+        { title: 'Vê as vagas', text: 'Por zona e por altura do ano.' },
+        { title: 'Escolhe as datas', text: 'Só as que te dão jeito.' },
+        { title: 'Candidata-te', text: 'Diretamente à vaga que escolheres.' }
+      ]
+    },
+    company: {
+      title: 'Se precisa de pessoas',
+      steps: [
+        { title: 'Publique a vaga', text: 'Diga o que precisa e onde.' },
+        { title: 'Indique as datas', text: 'A época, as semanas ou os dias.' },
+        { title: 'Escolha a pessoa', text: 'Entre quem está disponível nessa altura.' }
+      ]
+    }
+  },
+  signup: {
+    title: 'Avisamos quando abrirmos.',
+    audienceLegend: 'Quem está a escrever',
+    people: {
+      option: 'Procuro trabalho',
+      intro: 'Diz-nos quando podes trabalhar.',
+      months: 'Em que meses podes trabalhar?',
+      area: 'Em que área?',
+      done: 'Ficas na lista. Avisamos-te quando abrirmos.'
+    },
+    company: {
+      option: 'Sou uma empresa',
+      intro: 'Estamos a preparar a JOBA para as épocas altas. Indique as datas de que precisa.',
+      months: 'Em que meses precisa de pessoas?',
+      area: 'Para que área?',
+      done: 'Ficámos com o seu contacto. Avisamos quando abrirmos.'
+    },
+    name: 'Nome',
+    email: 'E-mail',
+    companyName: 'Empresa',
+    areaHint: 'Cozinha, receção, loja, eventos',
+    optional: 'opcional',
+    consent: 'Autorizo o uso destes dados para receber o aviso de abertura, conforme a',
+    consentLink: 'política de privacidade',
+    submit: 'Avisem-me',
+    sending: 'A enviar',
+    noscript: 'O formulário precisa de JavaScript. Em alternativa, basta escrever para',
+    errors: {
+      invalid: 'Falta preencher algum campo, ou o e-mail não está correto.',
+      check: 'Não foi possível confirmar o envio. Vale a pena tentar outra vez.',
+      failed: `O envio falhou. Em alternativa, basta escrever para ${contactEmail}.`,
+      limit: 'Demasiados envios seguidos. Vale a pena tentar daqui a um minuto.'
+    }
+  },
+  associations: { text: 'Representa uma associação? Gostaríamos de contar com a vossa associação:' },
+  footer: { area: 'Grande Lisboa', privacy: 'Privacidade' },
+  notFound: { title: 'Página não encontrada', back: 'Voltar ao início' }
+} as const;
+
+/**
+ * Keeps the last two words of a text together, so no word is left alone on the last line.
+ * @param text The text.
+ * @returns The text with a non-breaking space before the last word.
+ */
+export const nw = (text: string): string => text.replace(/ (?=[^ ]+$)/, ' ');

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui } from '../i18n/ui';
+---
+
+<Base title={`${ui.notFound.title} · JOBA`}>
+  <main class="wrap text-page">
+    <h1>{ui.notFound.title}</h1>
+    <p><a href="/">{ui.notFound.back}</a></p>
+  </main>
+</Base>

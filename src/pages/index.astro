@@ -1,0 +1,67 @@
+---
+import MonthLine from '../components/MonthLine.astro';
+import SignupForm from '../components/SignupForm.astro';
+import Base from '../layouts/Base.astro';
+import { nw, ui } from '../i18n/ui';
+
+const { hero, seasons, how, nav } = ui;
+---
+
+<Base title={ui.meta.title}>
+  <header class="hero" data-theme="dark">
+    <div class="wrap">
+      <nav class="hero__nav">
+        <a href="/" aria-label="JOBA"><img src="/brand/logo-intro-simple-dark.svg" alt="JOBA" width="132" height="40" /></a>
+        <a class="hero__link" href="#como">{nav.how}</a>
+        <a class="button button--small" href="#inscricao">{nav.cta}</a>
+      </nav>
+      <div class="hero__body">
+        <h1>{nw(hero.title)}</h1>
+        <p>{nw(hero.support)}</p>
+        <div class="hero__actions">
+          <a class="button" href="#inscricao" data-pick="people">{hero.people}</a>
+          <a class="button button--ghost" href="#inscricao" data-pick="company">{hero.company}</a>
+        </div>
+      </div>
+      <img class="hero__signature" src="/brand/joba-signature-dark.svg" alt="" width="254" height="106" />
+    </div>
+  </header>
+
+  <main>
+    <section class="seasons">
+      <div class="wrap">
+        <h2>{nw(seasons.title)}</h2>
+        <p class="lead">{nw(seasons.support)}</p>
+        <ul class="seasons__list">
+          {seasons.rows.map(row => (
+            <li>
+              <p><strong>{row.name}</strong> <span>{row.when}</span></p>
+              <MonthLine from={row.from} to={row.to} label={`${row.name}: ${row.when}`} />
+            </li>
+          ))}
+        </ul>
+        <p class="note">{seasons.note}</p>
+      </div>
+    </section>
+
+    <section class="how" id="como">
+      <div class="wrap">
+        <h2>{nw(how.title)}</h2>
+        <div class="how__columns">
+          {[how.people, how.company].map(column => (
+            <div class="how__card">
+              <h3>{column.title}</h3>
+              <ol>
+                {column.steps.map(step => (
+                  <li><strong>{step.title}</strong><span>{nw(step.text)}</span></li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <SignupForm />
+  </main>
+</Base>

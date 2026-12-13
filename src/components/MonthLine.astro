@@ -1,0 +1,17 @@
+---
+// A real season: the 12 months in a single line (same geometry as brand-joba, tools/build-social.py)
+import { MONTHS } from '../i18n/ui';
+
+interface Props { from: number; to: number; label: string }
+const { from, to, label } = Astro.props;
+---
+
+<svg class="month-line" viewBox="0 0 888 90" role="img" aria-label={label}>
+  {MONTHS.map((name, i) => (
+    <>
+      <rect x={i * 75} y="0" width="63" height="30" rx="15" class="month-line__cell" />
+      <text x={i * 75 + 31.5} y="78" text-anchor="middle">{name}</text>
+    </>
+  ))}
+  <rect x={(from - 1) * 75} y="0" width={(to - from) * 75 + 63} height="30" rx="15" class="month-line__bar" />
+</svg>

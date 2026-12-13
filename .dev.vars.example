@@ -1,0 +1,5 @@
+# Copy to .dev.vars for `npm run preview:worker`. The Turnstile test secret always passes;
+# MAIL_DRY_RUN=1 prints messages in the terminal instead of sending them.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+MAIL_DRY_RUN=1
+RESEND_API_KEY=

@@ -1,0 +1,63 @@
+---
+import { TURNSTILE_SITE_KEY } from 'astro:env/client';
+import { contactEmail, MONTHS, nw, ui } from '../i18n/ui';
+
+const t = ui.signup;
+---
+
+<section class="signup" id="inscricao" data-audience="people">
+  <div class="wrap signup__inner">
+    <h2>{nw(t.title)}</h2>
+
+    <form class="form" method="post" action="/api/signup" data-errors={JSON.stringify(t.errors)}>
+      <fieldset class="form__audience">
+        <legend class="sr-only">{t.audienceLegend}</legend>
+        <label><input type="radio" name="audience" value="people" checked /><span>{t.people.option}</span></label>
+        <label><input type="radio" name="audience" value="company" /><span>{t.company.option}</span></label>
+      </fieldset>
+
+      <p class="form__intro" data-for="people">{nw(t.people.intro)}</p>
+      <p class="form__intro" data-for="company">{nw(t.company.intro)}</p>
+
+      <div class="form__row">
+        <label class="field"><span>{t.name}</span><input type="text" name="name" autocomplete="name" maxlength="200" required /></label>
+        <label class="field"><span>{t.email}</span><input type="email" name="email" autocomplete="email" maxlength="254" required /></label>
+      </div>
+      <div class="form__row">
+        <label class="field" data-for="company"><span>{t.companyName}</span><input type="text" name="company" autocomplete="organization" maxlength="200" /></label>
+        <label class="field">
+          <span><span data-for="people">{t.people.area}</span><span data-for="company">{t.company.area}</span> <em>({t.optional})</em></span>
+          <input type="text" name="area" maxlength="200" placeholder={t.areaHint} />
+        </label>
+      </div>
+
+      <fieldset class="form__months">
+        <legend><span data-for="people">{t.people.months}</span><span data-for="company">{t.company.months}</span> <em>({t.optional})</em></legend>
+        {MONTHS.map((month, i) => (
+          <label><input type="checkbox" name="months" value={i + 1} /><span>{month}</span></label>
+        ))}
+      </fieldset>
+
+      <label class="form__consent">
+        <input type="checkbox" name="consent" value="yes" required />
+        <span>{t.consent} <a href="/privacidade/">{t.consentLink}</a>.</span>
+      </label>
+
+      <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-appearance="interaction-only" data-theme="light"></div>
+
+      <button type="submit" class="button" data-sending={t.sending}>{t.submit}</button>
+      <p class="form__error" role="alert" hidden></p>
+      <noscript><p>{t.noscript} <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p></noscript>
+    </form>
+
+    <div class="signup__done" role="status" tabindex="-1" hidden>
+      <p data-for="people">{nw(t.people.done)}</p>
+      <p data-for="company">{nw(t.company.done)}</p>
+    </div>
+
+    <p class="signup__associations">{ui.associations.text} <a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
+  </div>
+</section>
+
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="../scripts/signup.ts"></script>

@@ -1,0 +1,27 @@
+<!-- Sign-up notification to the JOBA inbox. -->
+<mjml>
+  <mj-head>
+    <mj-title>Nova inscrição</mj-title>
+    <mj-attributes>
+      <mj-all font-family="Arial, Helvetica, sans-serif" />
+      <mj-text color="#0E1116" font-size="16px" line-height="1.5" padding="0 0 8px" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#F1F2F5" width="600px">
+    <mj-section background-color="#FBFBFA" padding="32px">
+      <mj-column>
+        <mj-text font-size="20px" font-weight="bold" padding="0 0 16px">Nova inscrição</mj-text>
+        <mj-text><strong>Tipo:</strong> {{kind}}</mj-text>
+        <mj-text><strong>Nome:</strong> {{name}}</mj-text>
+        <mj-text><strong>E-mail:</strong> {{email}}</mj-text>
+        <mj-raw>{{#company}}</mj-raw>
+        <mj-text><strong>Empresa:</strong> {{company}}</mj-text>
+        <mj-raw>{{/company}}{{#area}}</mj-raw>
+        <mj-text><strong>Área:</strong> {{area}}</mj-text>
+        <mj-raw>{{/area}}{{#months}}</mj-raw>
+        <mj-text><strong>Meses:</strong> {{months}}</mj-text>
+        <mj-raw>{{/months}}</mj-raw>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

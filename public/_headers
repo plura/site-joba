@@ -1,0 +1,16 @@
+# Cloudflare response headers.
+# Every response: basic hardening (no MIME sniffing, no framing by other sites, no referrer path to other origins,
+# no access to camera, microphone or location). A Content-Security-Policy would need hashes for the inline scripts.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Build assets have content hashes in their names: cache them for a year.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fonts keep their names across releases: cache for 30 days.
+/fonts/*
+  Cache-Control: public, max-age=2592000
