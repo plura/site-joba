@@ -28,13 +28,16 @@ em { font-style: normal; color: var(--color-text-muted); }
 .lead { font-size: var(--size-subtitle); color: var(--color-text-soft); }
 .note { color: var(--color-text-muted); font-size: var(--size-caption); }
 
-.button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--control-height); padding: 0 var(--space-5); border: 1px solid var(--color-action); border-radius: var(--radius-pill); background: var(--color-action); color: var(--color-on-action); font: var(--weight-semibold) var(--size-text)/1 var(--font-sans); text-decoration: none; cursor: pointer; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--control-height); padding: 0 var(--space-5); border: 1px solid var(--color-action); border-radius: var(--radius-pill); background: var(--color-action); color: var(--color-on-action); font: var(--weight-semibold) var(--size-text)/1 var(--font-sans); text-decoration: none; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s, transform .2s var(--ease-out); }
 .button--ghost { background: transparent; color: var(--color-text); border-color: var(--color-border); }
 .button--small { min-height: 40px; padding: 0 var(--space-4); font-size: var(--size-caption); }
 .button--quiet { position: relative; min-height: var(--control-height-small); padding: 0 var(--space-3); background: transparent; border-color: var(--color-border); color: var(--color-text-soft); font-size: var(--size-micro); font-weight: var(--weight-medium); }
 .button--quiet::after { content: ""; position: absolute; inset: -8px 0; }
 .button--quiet:hover { border-color: currentColor; color: var(--color-text); }
 .button:disabled { opacity: .6; cursor: wait; }
+@media (hover: hover) {
+  .button:not(.button--quiet, .button--ghost, :disabled):hover { background: color-mix(in srgb, var(--color-action) 82%, var(--color-on-action)); border-color: transparent; transform: translateY(-1px); }
+}
 
 .hero { background: var(--color-bg); color: var(--color-text); }
 .hero__nav { display: flex; align-items: center; gap: var(--space-5); padding-block: var(--space-5); }
@@ -71,11 +74,15 @@ em { font-style: normal; color: var(--color-text-muted); }
 .signup[data-audience="company"] [data-for="people"] { display: none; }
 .form { display: grid; gap: var(--space-5); margin-top: var(--space-6); }
 .form p { margin: 0; }
-.form__audience { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-pill); background: var(--color-surface); }
+.form__audience { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-pill); background: var(--color-surface); }
 .form__audience label { position: relative; }
+/* the dark pill slides under the chosen option */
+.form__thumb { position: absolute; top: var(--space-1); bottom: var(--space-1); left: var(--space-1); width: calc(50% - 1.5 * var(--space-1)); border-radius: var(--radius-pill); background: var(--color-action); transition: transform var(--duration-cell) var(--ease-out); }
+.form__audience:has(input[value="company"]:checked) .form__thumb { transform: translateX(calc(100% + var(--space-1))); }
 .form__audience input, .form__months input { position: absolute; opacity: 0; pointer-events: none; }
-.form__audience span { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: var(--radius-pill); font-weight: var(--weight-medium); font-size: clamp(var(--size-caption), 3.8vw, var(--size-text)); white-space: nowrap; text-align: center; cursor: pointer; }
-.form__audience input:checked + span { background: var(--color-action); color: var(--color-on-action); }
+.form__audience span { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: var(--radius-pill); font-weight: var(--weight-medium); font-size: clamp(var(--size-caption), 3.8vw, var(--size-text)); white-space: nowrap; text-align: center; cursor: pointer; transition: color var(--duration-cell) var(--ease-out); }
+.form__audience input:checked + span { color: var(--color-on-action); }
+.form__body { display: grid; gap: var(--space-5); }
 .form__audience input:focus-visible + span, .form__months input:focus-visible + span { outline: 2px solid var(--color-action); outline-offset: 2px; }
 .form__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--space-4); }
 .signup[data-audience="people"] .field[data-for="company"] { display: none; }
@@ -90,7 +97,13 @@ em { font-style: normal; color: var(--color-text-muted); }
 .form__months label > input:checked + span { color: var(--color-text); font-weight: var(--weight-semibold); }
 .form__months label > input:checked + span::before { background: var(--signature-bar); box-shadow: none; }
 .form__consent { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--size-caption); color: var(--color-text-soft); }
-.form__consent input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--color-action); }
+/* corners follow the rounded square of the O in the logo: about 30% of the side */
+.form__consent input { appearance: none; display: grid; place-content: center; width: 20px; height: 20px; flex: none; margin: 0; border: 1.5px solid var(--joba-grey-300); border-radius: 6px; background: var(--color-bg); cursor: pointer; transition: background-color .2s, border-color .2s; }
+.form__consent input::before { content: ""; width: 10px; height: 5px; margin-top: -2px; border: solid var(--color-on-action); border-width: 0 0 2px 2px; transform: rotate(-45deg) scale(0); transition: transform .2s var(--ease-out); }
+.form__consent input:checked { border-color: var(--color-action); background: var(--color-action); }
+.form__consent input:checked::before { transform: rotate(-45deg) scale(1); }
+@media (hover: hover) { .form__consent:hover input:not(:checked) { border-color: var(--color-action); } }
+@media (forced-colors: active) { .form__consent input { appearance: auto; } .form__thumb { border: 2px solid; } }
 .form .button { justify-self: start; }
 .form__error { color: var(--color-danger); }
 .signup__done { margin-top: var(--space-6); padding: var(--space-6); border-radius: var(--radius-l); background: var(--color-surface); font-size: var(--size-subtitle); }

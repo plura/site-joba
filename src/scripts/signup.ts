@@ -18,9 +18,35 @@ if (section && form) {
     section.dataset.audience = value;
     company.required = value === 'company';
   };
+
+  // switching on the form itself fades the old texts out, then fades the new ones in while the height follows
+  const body = form.querySelector<HTMLElement>('.form__body')!;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let fade: Animation | undefined;
+  const fadeToAudience = (value: string): void => {
+    fade?.cancel();
+    body.style.overflow = '';
+    if (reducedMotion.matches || value === section.dataset.audience) {
+      setAudience(value);
+      return;
+    }
+    fade = body.animate({ opacity: [1, 0] }, { duration: 140, easing: 'ease-in', fill: 'forwards' });
+    fade.onfinish = () => {
+      const from = body.offsetHeight;
+      setAudience(value);
+      fade?.cancel();
+      const to = body.offsetHeight;
+      body.style.overflow = 'clip';
+      fade = body.animate(
+        { opacity: [0, 1], height: [`${from}px`, `${to}px`] },
+        { duration: 320, easing: 'cubic-bezier(.22, 1, .36, 1)' }
+      );
+      fade.onfinish = () => { body.style.overflow = ''; };
+    };
+  };
   form.addEventListener('change', event => {
     const input = event.target as HTMLInputElement;
-    if (input.name === 'audience') setAudience(input.value);
+    if (input.name === 'audience') fadeToAudience(input.value);
   });
 
   // the hero buttons pick the audience before scrolling to the form
