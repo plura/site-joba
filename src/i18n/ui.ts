@@ -9,13 +9,13 @@ export const contactEmail = 'info@joba.pt';
 
 export const ui = {
   meta: {
-    title: 'JOBA · Trabalho sazonal, com data marcada',
+    title: 'JOBA · Trabalho sazonal e de curta duração',
     description: 'Em breve: trabalho sazonal e de curta duração, com datas marcadas.',
     privacyTitle: 'Política de privacidade · JOBA'
   },
   nav: { how: 'Como vai funcionar', cta: 'Avisem-me' },
   hero: {
-    title: 'Trabalho sazonal, com data marcada.',
+    title: 'Trabalho sazonal e\u00a0de curta duração.',
     support: 'Em breve.',
     people: 'Procuro trabalho',
     company: 'Procuro pessoas'
@@ -63,7 +63,7 @@ export const ui = {
       done: 'Falta um passo. Abre o e-mail que te enviámos e confirma.'
     },
     company: {
-      option: 'Sou uma empresa',
+      option: 'Procuro pessoas',
       intro: 'Estamos a preparar a JOBA para as épocas altas. Indique as datas de que precisa.',
       months: 'Em que meses precisa de pessoas?',
       area: 'Para que área?',

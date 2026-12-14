@@ -74,7 +74,7 @@ em { font-style: normal; color: var(--color-text-muted); }
 .form__audience { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-pill); background: var(--color-surface); }
 .form__audience label { position: relative; }
 .form__audience input, .form__months input { position: absolute; opacity: 0; pointer-events: none; }
-.form__audience span { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: var(--radius-pill); font-weight: var(--weight-medium); text-align: center; cursor: pointer; }
+.form__audience span { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: var(--radius-pill); font-weight: var(--weight-medium); font-size: clamp(var(--size-caption), 3.8vw, var(--size-text)); white-space: nowrap; text-align: center; cursor: pointer; }
 .form__audience input:checked + span { background: var(--color-action); color: var(--color-on-action); }
 .form__audience input:focus-visible + span, .form__months input:focus-visible + span { outline: 2px solid var(--color-action); outline-offset: 2px; }
 .form__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--space-4); }
