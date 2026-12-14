@@ -75,7 +75,10 @@
   --signature-cell: rgb(251 251 250 / 16%);
 }
 
-/* Type scales per medium: caption, text, subtitle, title, display */
+/* Type scales per medium: caption, text, subtitle, title, display.
+   The web adds micro, for small actions, and its two headline steps are fluid. */
+[data-medium="web"]      { --size-micro: 12px; --size-caption: 13px; --size-text: 16px; --size-subtitle: 18px; --size-title: clamp(26px, 4.5vw, 48px); --size-display: clamp(min(40px, 10.5vw), 8vw, 76px);
+  --control-height: 48px; --control-height-small: 28px; }
 [data-medium="document"] { --size-caption: 13px; --size-text: 16px; --size-subtitle: 18px; --size-title: 26px; --size-display: 48px; }
 [data-medium="app"]      { --size-caption: 12px; --size-text: 15px; --size-subtitle: 18px; --size-title: 26px; --size-display: 34px; }
 [data-medium="slide"]    { --size-caption: 24px; --size-text: 28px; --size-subtitle: 36px; --size-title: 52px; --size-display: 96px; } /* 1920 px canvas */

@@ -18,7 +18,7 @@ export const ui = {
     title: 'Trabalho sazonal, com data marcada.',
     support: 'Em breve.',
     people: 'Procuro trabalho',
-    company: 'Preciso de pessoas'
+    company: 'Procuro pessoas'
   },
   seasons: {
     title: 'Há trabalho com princípio e fim.',
