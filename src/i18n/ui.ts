@@ -88,13 +88,37 @@ export const ui = {
     }
   },
   confirmed: { title: 'Inscrição confirmada.', text: 'Avisamos quando a JOBA abrir.' },
-  intro: {
+  // website intro (WebsiteIntro.astro)
+  websiteIntro: {
     lines: ['Começa numa data.', 'Acaba noutra.'],
     note: 'Em breve: trabalho sazonal e de curta duração.',
     replay: 'Repetir'
   },
+  // website intro, long version (WebsiteIntroLong.astro): sectors and seasons follow the presentation (seasons rows above)
+  websiteIntroLong: {
+    sectors: ['Hotelaria', 'Restauração', 'Eventos', 'Vindima', 'Comércio', 'Logística'],
+    // "|" breaks the line on every screen, "/" only on narrow ones; the first word is the O that becomes the logo
+    statement: 'O trabalho /também |tem épocas.',
+    headline: ['Trabalho sazonal', 'e de curta duração.'],
+    skip: 'Saltar'
+  },
+  // the brand film for social media and presentations (BrandFilm.astro), 9:16;
+  // sectors in calendar order, seasons as in the presentation (seasons rows above)
+  brandFilm: {
+    sectors: [
+      { name: 'Eventos', from: 5, to: 9 },
+      { name: 'Hotelaria', from: 6, to: 9 },
+      { name: 'Restauração', from: 6, to: 9 },
+      { name: 'Vindima', from: 8, to: 9 },
+      { name: 'Comércio', from: 11, to: 12 },
+      { name: 'Logística', from: 11, to: 12 }
+    ],
+    closing: ['Trabalho sazonal', 'e de curta duração.'],
+    signoff: 'Em breve · joba.pt',
+    replay: 'Repetir'
+  },
   associations: { text: 'Representa uma associação? Gostaríamos de contar com a vossa associação:' },
-  footer: { area: 'Portugal', privacy: 'Privacidade' },
+  footer: { label: 'Rodapé', area: 'Portugal', privacy: 'Privacidade', contact: 'Contacto' },
   notFound: { title: 'Página não encontrada', back: 'Voltar ao início' }
 } as const;
 

@@ -1,0 +1,139 @@
+---
+/*
+ * Website intro, long version: a longer alternative to WebsiteIntro.astro (which stays as it is).
+ * The sectors, their seasons on the 12-month grid, the year closing into a ring, that ring as the O of a sentence,
+ * and the O becoming JOBA. It covers the page (fixed), plays once, fades out and fires "intro:done" (bubbles).
+ * Dispatch "intro:play" on it to play again. All motion is in scripts/website-intro-long.ts.
+ *
+ * The logo motion is read from the brand file as it is (brand-joba, assets/motion/logo-intro-dark.svg):
+ * the morph of the O, the shift of the letters, the cells and the bars, with their timings.
+ */
+import { MONTHS, ui } from '../i18n/ui';
+import brandIntro from '../assets/logo-intro-dark.svg?raw';
+
+const pick = (pattern: RegExp) => brandIntro.match(pattern)?.[1] ?? '';
+const seconds = (value: string) => parseFloat(value);
+
+const morph = pick(/attributeName="d" values="([^"]+)"/).split(';');
+const keySplines = pick(/attributeName="d"[^>]*keySplines="([^"]+)"/).split(';').map(s => s.trim().split(/\s+/).map(Number));
+const keyTimes = pick(/attributeName="d"[^>]*keyTimes="([^"]+)"/).split(';').map(Number);
+const morphBegin = seconds(pick(/attributeName="d"[^>]*begin="([^"]+)"/));
+const morphDur = seconds(pick(/attributeName="d"[^>]*dur="([^"]+)"/));
+const shiftOf = (name: string) => Array.from(
+  brandIntro.match(new RegExp(`${name} \\{[^}]*?\\}[^}]*?\\}[^}]*?\\}`))?.[0].matchAll(/translateX\((-?[\d.]+)(?:px)?\)/g) ?? [],
+  m => Number(m[1])
+);
+const cells = Array.from(
+  brandIntro.matchAll(/class="[^"]*-cell" style="animation-delay:([\d.]+)s,([\d.]+)s" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)" rx="([\d.]+)"/g),
+  m => ({ in: +m[1] - morphBegin, out: +m[2] - morphBegin, x: +m[3], y: +m[4], w: +m[5], h: +m[6], rx: +m[7] })
+);
+const bars = Array.from(
+  brandIntro.matchAll(/class="[^"]*-sweep" style="animation-delay:([\d.]+)s" x1="([\d.]+)" y1="([\d.]+)"[^>]*stroke-width="([\d.]+)"[^>]*><animate attributeName="x2" values="[\d.]+;([\d.]+)"[^>]*dur="([\d.]+)s"/g),
+  m => ({ at: +m[1] - morphBegin, x1: +m[2], y: +m[3], width: +m[4], x2: +m[5], dur: +m[6] })
+);
+const letter = (name: string) => pick(new RegExp(`letter-${name}[^>]*? d="([^"]+)"`));
+const brand = { morph, keyTimes, keySplines, morphDur, shift: { left: shiftOf('shiftL'), right: shiftOf('shiftR') }, cells, bars };
+
+const { sectors, statement, headline, skip } = ui.websiteIntroLong;
+// the reel runs through the sectors twice, so it can land back on the first one
+const reel = [...sectors, ...sectors];
+const words = statement.split(' ').map(token => ({ text: token.replace(/^[|/]/, ''), breakBefore: token[0] === '|' ? 'all' : token[0] === '/' ? 'narrow' : '' }));
+---
+
+<div class="film" data-theme="dark" data-brand={JSON.stringify(brand)}>
+  <svg class="film__stage" preserveAspectRatio="none" aria-hidden="true">
+    <g data-cells>
+      {MONTHS.map(month => (
+        <g data-cell><rect fill="#fbfbfa" /></g>
+      ))}
+    </g>
+    <g data-arcs>{[0, 1, 2, 3].map(() => <path fill="none" stroke="#ff5b2e" stroke-linecap="round" />)}</g>
+    <g data-bars>{[0, 1, 2].map(() => <line stroke="#ff5b2e" stroke-linecap="round" />)}</g>
+    <g data-months>{MONTHS.map(month => <text fill="#0e1116">{month}</text>)}</g>
+    <path data-ring fill="#fbfbfa" fill-rule="evenodd" />
+    <g data-logo>
+      <g data-symbol>
+        <path data-frame fill="#fbfbfa" fill-rule="evenodd" />
+        {cells.map(cell => <rect data-logo-cell x={cell.x} y={cell.y} width={cell.w} height={cell.h} rx={cell.rx} fill="#fbfbfa" fill-opacity="0.16" />)}
+        {bars.map(bar => <line data-logo-bar x1={bar.x1} x2={bar.x1} y1={bar.y} y2={bar.y} stroke="#ff5b2e" stroke-linecap="round" stroke-width={bar.width} />)}
+      </g>
+      {['j', 'b', 'a'].map(name => <path data-letter fill="#fbfbfa" fill-rule="evenodd" d={letter(name)} />)}
+    </g>
+  </svg>
+  <div class="film__reel" aria-hidden="true">{reel.map(word => <span data-word>{word}</span>)}</div>
+  <p class="film__statement" aria-hidden="true">
+    {words.map((word, index) => (
+      <>
+        {word.breakBefore && <br data-break={word.breakBefore} />}
+        <span class="film__mask"><span data-statement-word data-o={index === 0 ? '' : undefined}>{word.text}</span></span>{' '}
+      </>
+    ))}
+  </p>
+  <p class="film__headline" aria-hidden="true">{headline.map(line => <span class="film__mask"><span data-headline-line>{line}</span></span>)}</p>
+  <button type="button" class="film__skip" data-skip>{skip}</button>
+</div>
+<noscript><style is:inline>.film { display: none; }</style></noscript>
+
+<style>
+  .film {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    overflow: hidden;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    /* nothing shows until the first frame is drawn */
+    visibility: hidden;
+  }
+  .film.is-ready { visibility: visible; }
+  .film__stage { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .film__stage text { font-weight: var(--weight-semibold); text-anchor: middle; dominant-baseline: central; }
+  .film__reel span, .film__statement, .film__headline { position: absolute; left: 0; top: 0; margin: 0; }
+  .film__reel span {
+    font-weight: var(--weight-bold);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    will-change: transform, opacity;
+  }
+  .film__statement, .film__headline {
+    width: max-content;
+    font-weight: var(--weight-bold);
+    font-stretch: var(--width-display);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .film__statement { text-align: left; }
+  .film__headline { display: grid; justify-items: center; }
+  /* each word or line rises through its own mask */
+  .film__mask { display: inline-block; overflow: hidden; padding-block: 0.06em 0.14em; margin-block: -0.06em -0.14em; vertical-align: top; }
+  .film__mask > span { display: inline-block; will-change: transform; }
+  /* the O is drawn by the stage; the word keeps its place */
+  [data-o] { color: transparent; }
+  .film__statement br[data-break="narrow"] { display: none; }
+  .film.is-narrow .film__statement br[data-break="narrow"] { display: inline; }
+  .film__skip {
+    position: absolute;
+    right: var(--space-5);
+    bottom: var(--space-5);
+    min-height: var(--control-height-small);
+    padding: 0 var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-text-soft);
+    font: var(--weight-medium) var(--size-micro)/1 var(--font-sans);
+    cursor: pointer;
+    transition: color .2s, border-color .2s;
+  }
+  .film__skip:hover { color: var(--color-text); border-color: currentColor; }
+</style>
+
+<script>
+  import { createFilm } from '../scripts/website-intro-long';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.film')) createFilm(root);
+</script>

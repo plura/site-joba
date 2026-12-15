@@ -1,6 +1,6 @@
 ---
 import { ROBOTS_NOINDEX } from 'astro:env/server';
-import { contactEmail, ui } from '../i18n/ui';
+import { contactEmail, nw, ui } from '../i18n/ui';
 import '../styles/tokens.css';
 import '../styles/global.css';
 
@@ -35,11 +35,22 @@ const image = new URL('/og.png', Astro.site);
   </head>
   <body data-medium="web">
     <slot />
-    <footer class="footer">
+    <footer class="footer" data-theme="dark">
       <div class="wrap footer__inner">
-        <a href="/" aria-label="JOBA"><img src="/brand/joba-logo.svg" alt="JOBA" width="94" height="26" /></a>
-        <p>{ui.footer.area} · <a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
-        <p><a href="/privacidade/">{ui.footer.privacy}</a></p>
+        <div class="footer__brand">
+          <a href="/" aria-label="JOBA"><img src="/brand/joba-logo-inverse.svg" alt="JOBA" width="115" height="32" /></a>
+          <p>{nw(ui.hero.title)}</p>
+        </div>
+        <nav class="footer__col" aria-label={ui.footer.label}>
+          <a href="/#como">{ui.nav.how}</a>
+          <a href="/#inscricao">{ui.nav.cta}</a>
+          <a href="/privacidade/">{ui.footer.privacy}</a>
+        </nav>
+        <div class="footer__col">
+          <p>{ui.footer.contact}</p>
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        </div>
+        <p class="footer__legal">© {new Date().getFullYear()} JOBA · {ui.footer.area}</p>
       </div>
     </footer>
   </body>

@@ -1,0 +1,15 @@
+---
+// A frozen version of the brand film, from src/brand-film/versions/vN/. Not linked, not indexed, not in the sitemap.
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import BrandFilmPreview from '../../components/BrandFilmPreview.astro';
+
+export function getStaticPaths() {
+  const films = import.meta.glob<{ default: AstroComponentFactory }>('../../brand-film/versions/v*/BrandFilm.astro', { eager: true });
+  return Object.entries(films).map(([path, module]) => ({ params: { version: path.match(/\/(v\d+)\//)![1] }, props: { Film: module.default } }));
+}
+
+const { version } = Astro.params;
+const { Film } = Astro.props;
+---
+
+<BrandFilmPreview version={version}><Film /></BrandFilmPreview>

@@ -1,0 +1,122 @@
+---
+// Test page for the long website intro, on its own: no navigation, no footer, no page content.
+// Not linked, not indexed, not in the sitemap. It does not use the Base layout, so the site's pages stay as they are.
+// Dev bar (top left): replay, pause, scrub, speed. Add ?t=8.5 to the address to freeze on one frame.
+import WebsiteIntroLong from '../../components/WebsiteIntroLong.astro';
+import { ui } from '../../i18n/ui';
+import '../../styles/tokens.css';
+import '../../styles/global.css';
+---
+
+<!doctype html>
+<html lang="pt-PT" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Intro do site, versão longa · JOBA</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <!-- inside the Animation Studio (?embed) the studio has the controls -->
+    <script is:inline>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('is-embed');</script>
+    <link rel="preload" href="/fonts/mona-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body data-medium="web" data-theme="dark">
+    <WebsiteIntroLong />
+
+    <!-- shown once the film has faded out -->
+    <button type="button" class="button button--ghost again" data-dev="again" hidden>{ui.websiteIntro.replay}</button>
+
+    <div class="dev">
+      <button type="button" data-dev="replay">{ui.websiteIntro.replay}</button>
+      <button type="button" data-dev="pause">Pausa</button>
+      <input type="range" min="0" step="0.01" value="0" data-dev="scrub" aria-label="Tempo" />
+      <output data-dev="time">0.00</output>
+      <select data-dev="speed" aria-label="Velocidade">
+        <option value="1">1×</option>
+        <option value="0.5">0,5×</option>
+        <option value="0.25">0,25×</option>
+      </select>
+    </div>
+  </body>
+</html>
+
+<style>
+  :global(.is-embed) .dev, :global(.is-embed) [data-dev="again"], :global(.is-embed) astro-dev-toolbar { display: none !important; }
+  body { min-height: 100dvh; }
+  .again { position: fixed; left: 50%; top: 50%; translate: -50% -50%; }
+  .dev {
+    position: fixed;
+    left: 12px;
+    top: 12px;
+    z-index: 101;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    max-width: calc(100vw - 24px);
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgb(14 17 22 / 80%);
+    color: #fbfbfa;
+    font: 500 12px/1 var(--font-sans);
+    opacity: 0.25;
+    transition: opacity .2s;
+  }
+  .dev:hover, .dev:focus-within { opacity: 1; }
+  .dev button, .dev select { font: inherit; color: inherit; background: rgb(255 255 255 / 12%); border: 0; border-radius: 999px; padding: 6px 10px; cursor: pointer; }
+  .dev input { width: min(40vw, 360px); accent-color: #fbfbfa; }
+  .dev output { min-width: 3.5em; font-variant-numeric: tabular-nums; }
+</style>
+
+<script>
+  type Film = { play(from?: number): void; seek(t: number): void; pause(): void; resume(): void; setSpeed(v: number): void; duration: number };
+  const root = document.querySelector<HTMLElement & { film?: Film }>('.film')!;
+  const $ = <T extends HTMLElement>(name: string) => document.querySelector<T>(`[data-dev="${name}"]`)!;
+  const scrub = $<HTMLInputElement>('scrub');
+  const pause = $<HTMLButtonElement>('pause');
+  const again = $<HTMLButtonElement>('again');
+  let playing = true;
+
+  const replay = () => {
+    again.hidden = true;
+    root.style.pointerEvents = '';
+    playing = true;
+    pause.textContent = 'Pausa';
+    root.film!.play(0);
+  };
+
+  const ready = () => {
+    const film = root.film!;
+    scrub.max = String(film.duration);
+    root.addEventListener('film:time', event => {
+      const t = (event as CustomEvent<number>).detail;
+      scrub.value = String(t);
+      $('time').textContent = t.toFixed(2);
+    });
+    $('replay').addEventListener('click', replay);
+    again.addEventListener('click', replay);
+    pause.addEventListener('click', () => {
+      playing = !playing;
+      if (playing) film.resume();
+      else film.pause();
+      pause.textContent = playing ? 'Pausa' : 'Continuar';
+    });
+    scrub.addEventListener('input', () => {
+      again.hidden = true;
+      root.style.pointerEvents = '';
+      playing = false;
+      pause.textContent = 'Continuar';
+      film.seek(Number(scrub.value));
+      $('time').textContent = Number(scrub.value).toFixed(2);
+    });
+    $<HTMLSelectElement>('speed').addEventListener('change', event => film.setSpeed(Number((event.target as HTMLSelectElement).value)));
+  };
+  if (root.film) ready();
+  else document.fonts.ready.then(() => requestAnimationFrame(ready));
+
+  // after the fade: let clicks through and offer to play again
+  root.addEventListener('intro:done', () => {
+    root.style.pointerEvents = 'none';
+    again.hidden = false;
+  });
+</script>

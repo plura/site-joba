@@ -1,6 +1,6 @@
 ---
 /*
- * Brand intro: the full logo animation (brand-joba, assets/motion) on ink, then the big lines. Self-contained, so any
+ * Website intro: the full logo animation (brand-joba, assets/motion) on ink, then the big lines. Self-contained, so any
  * page can import it. It plays once and then fires "intro:done" (bubbles); what happens next (fade, slide up) is the
  * host page's choice. Dispatch "intro:play" on it to play again.
  */
@@ -8,7 +8,7 @@ import { MONTHS, nw, ui } from '../i18n/ui';
 import logo from '../assets/joba-logo-inverse.svg?raw';
 
 interface Props { lines?: readonly string[]; note?: string }
-const { lines = ui.intro.lines, note = ui.intro.note } = Astro.props;
+const { lines = ui.websiteIntro.lines, note = ui.websiteIntro.note } = Astro.props;
 
 // the shapes come from the brand logo file as they are: O frame, then J, B and A
 const [frame, ...letters] = Array.from(logo.matchAll(/ d="([^"]+)"/g), match => match[1]);
@@ -102,7 +102,7 @@ const rows = [23.56, 44.88, 66.2];
 </style>
 
 <script>
-  import { createStage } from '../scripts/intro-stage';
+  import { createStage } from '../scripts/website-intro';
 
   /** Sizes the big lines so the longest one fills the width, without pushing the note off the screen. */
   const fit = (intro: HTMLElement) => {

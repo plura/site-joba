@@ -1,0 +1,51 @@
+---
+/*
+ * Plura Animation Studio: one place to watch Plura's animations and their versions. Local only: on the published
+ * site this page says so and shows nothing (import.meta.env.DEV is false in a build). Not linked, not indexed.
+ * The animation fills the window; a small floating panel picks the animation and the version, plays, pauses
+ * and sets the speed, and fades away when the mouse rests. What it lists: src/studio/registry.ts.
+ */
+import { projects } from '../../studio/registry';
+import '../../studio/studio.css';
+
+const local = import.meta.env.DEV;
+---
+
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Plura Animation Studio</title>
+  </head>
+  <body class="studio">
+    {!local && <p class="studio-off">O Plura Animation Studio só funciona no servidor local (npm run dev).</p>}
+    {local && (
+      <div class="studio-app" data-projects={JSON.stringify(projects)}>
+        <iframe class="studio-frame" title="Animação" data-frame></iframe>
+        <div class="studio-panel" data-panel>
+          <button type="button" class="studio-play" data-play aria-label="Pausa">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path data-icon d="M4 3h3v10H4zM9 3h3v10H9z" /></svg>
+          </button>
+          <select data-speed aria-label="Velocidade">
+            <option value="0.5">0,5×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.5">1,5×</option>
+            <option value="2">2×</option>
+          </select>
+          <span class="studio-rule" aria-hidden="true"></span>
+          <select data-animation aria-label="Animação"></select>
+          <select data-version aria-label="Versão"></select>
+        </div>
+      </div>
+    )}
+  </body>
+</html>
+
+<script>
+  import { startStudio } from '../../studio/studio';
+
+  const app = document.querySelector<HTMLElement>('.studio-app');
+  if (app) startStudio(app);
+</script>

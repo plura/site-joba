@@ -1,0 +1,91 @@
+---
+/*
+ * Version 1 of the brand film (14 Dec 2026), frozen: do not edit. The film in progress is components/BrandFilm.astro.
+ *
+ * JOBA brand film, 9:16 (1080 x 1920), for social media and presentations. Separate from the website intros.
+ * One SVG stage in fixed units, so the film looks the same at any size and can be recorded frame by frame.
+ * Motion: film.ts, logo motion read by brand.ts (copies in this folder).
+ * Plays once and fires "film:done" (bubbles); dispatch "film:play" on it to play again.
+ */
+import { MONTHS } from '../../../i18n/ui';
+import { texts } from './texts';
+import brandIntro from '../../../assets/logo-intro-dark.svg?raw';
+import { readBrandMotion } from './brand';
+
+const brand = readBrandMotion(brandIntro);
+const { sectors, closing, signoff } = texts;
+// sectors that share a season are named together while the year plays
+const groups = sectors.reduce<{ names: string[]; from: number; to: number }[]>((list, sector) => {
+  const last = list[list.length - 1];
+  if (last && last.from === sector.from && last.to === sector.to) last.names.push(sector.name);
+  else list.push({ names: [sector.name], from: sector.from, to: sector.to });
+  return list;
+}, []);
+const data = { brand, sectors, groups: groups.map(g => ({ from: g.from, to: g.to })) };
+---
+
+<div class="brand-film" data-film={JSON.stringify(data)}>
+  <svg class="brand-film__stage" viewBox="0 0 1080 1920" role="img" aria-label="JOBA">
+    <defs>
+      {sectors.map((_, i) => <clipPath id={`bf-word-${i}`}><rect data-word-clip width="1080" /></clipPath>)}
+      {groups.map((_, i) => <clipPath id={`bf-group-${i}`}><rect data-group-clip width="1080" /></clipPath>)}
+      {closing.map((_, i) => <clipPath id={`bf-closing-${i}`}><rect data-closing-clip width="1080" /></clipPath>)}
+    </defs>
+    <rect width="1080" height="1920" fill="#0e1116" />
+
+    <g class="brand-film__words">
+      {sectors.map((sector, i) => <g clip-path={`url(#bf-word-${i})`}><text data-word x="540">{sector.name}</text></g>)}
+    </g>
+
+    <g data-cells>{MONTHS.map(() => <rect data-cell />)}</g>
+    <g data-bars>{[0, 1, 2].map(() => <line data-bar stroke="#ff5b2e" stroke-linecap="round" />)}</g>
+    <g class="brand-film__months">{MONTHS.map(month => <text data-month>{month}</text>)}</g>
+
+    <g class="brand-film__groups">
+      {groups.map((group, i) => <g clip-path={`url(#bf-group-${i})`}><text data-group x="90">{group.names.join(' · ')}</text></g>)}
+    </g>
+
+    <circle data-trace fill="none" stroke="#fbfbfa" />
+    <path data-round-o fill="#fbfbfa" fill-rule="evenodd" />
+
+    <g data-symbol>
+      <path data-frame fill="#fbfbfa" fill-rule="evenodd" />
+      {brand.cells.map(cell => <rect data-logo-cell x={cell.x} y={cell.y} width={cell.w} height={cell.h} rx={cell.rx} fill="#fbfbfa" fill-opacity="0.16" />)}
+      {brand.bars.map(bar => <line data-logo-bar x1={bar.x1} x2={bar.x1} y1={bar.y} y2={bar.y} stroke="#ff5b2e" stroke-linecap="round" stroke-width={bar.width} />)}
+    </g>
+    <g data-letters>{[brand.letters.j, brand.letters.b, brand.letters.a].map(d => <path data-letter fill="#fbfbfa" fill-rule="evenodd" d={d} />)}</g>
+
+    <g class="brand-film__closing">
+      {closing.map((line, i) => <g clip-path={`url(#bf-closing-${i})`}><text data-closing x="540">{line}</text></g>)}
+      <text data-signoff x="540">{signoff}</text>
+    </g>
+
+    <g data-safe class="brand-film__safe" aria-hidden="true">
+      <rect width="1080" height="269" />
+      <rect y="1248" width="1080" height="672" />
+      <rect y="269" width="65" height="979" />
+      <rect x="1015" y="269" width="65" height="979" />
+    </g>
+  </svg>
+</div>
+
+<style>
+  .brand-film { position: relative; aspect-ratio: 9 / 16; background: #0e1116; visibility: hidden; }
+  .brand-film.is-ready { visibility: visible; }
+  .brand-film__stage { display: block; width: 100%; height: 100%; }
+  .brand-film text { font-family: var(--font-sans); fill: #fbfbfa; dominant-baseline: central; }
+  .brand-film__words text, .brand-film__closing text[data-closing] { text-anchor: middle; font-weight: 800; letter-spacing: -0.01em; }
+  .brand-film__months text { text-anchor: middle; font-weight: 600; }
+  .brand-film__groups text { font-weight: 650; font-stretch: 112%; }
+  .brand-film__closing text[data-closing] { font-stretch: 112%; font-weight: 750; }
+  .brand-film text[data-signoff] { text-anchor: middle; font-weight: 500; fill: rgb(251 251 250 / 60%); }
+  /* Instagram Reels: keep type and key shapes out of the top 14%, the bottom 35% and 6% at the sides */
+  .brand-film__safe { display: none; fill: #ff5b2e; fill-opacity: 0.14; pointer-events: none; }
+  .brand-film.show-safe .brand-film__safe { display: inline; }
+</style>
+
+<script>
+  import { createBrandFilm } from './film';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.brand-film')) createBrandFilm(root);
+</script>

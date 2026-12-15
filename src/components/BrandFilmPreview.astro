@@ -1,0 +1,104 @@
+---
+// Preview page for a version of the brand film (9:16), on its own: the film goes in the slot.
+// Controls (top left): version, replay, pause, scrub, speed, safe area. Add ?t=12 to the address to freeze on one frame.
+import { ui } from '../i18n/ui';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+interface Props { version: string }
+const { version } = Astro.props;
+// frozen versions live in src/brand-film/versions/vN/; the one in progress is "atual"
+const versions = Object.keys(import.meta.glob('../brand-film/versions/v*/BrandFilm.astro'))
+  .map(path => path.match(/\/(v\d+)\//)![1])
+  .sort((a, b) => Number(b.slice(1)) - Number(a.slice(1)));
+---
+
+<!doctype html>
+<html lang="pt-PT" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{`Filme da marca ${version} · JOBA`}</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <!-- inside the Animation Studio (?embed) the studio has the controls -->
+    <script is:inline>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('is-embed');</script>
+    <link rel="preload" href="/fonts/mona-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body data-medium="web" data-theme="dark">
+    <main class="film-page"><slot /></main>
+    <div class="dev">
+      <select data-dev="version" aria-label="Versão">
+        <option value="/brand-film/" selected={version === 'atual'}>atual</option>
+        {versions.map(v => <option value={`/brand-film/${v}/`} selected={version === v}>{v}</option>)}
+      </select>
+      <button type="button" data-dev="replay">{ui.brandFilm.replay}</button>
+      <button type="button" data-dev="pause">Pausa</button>
+      <input type="range" min="0" step="0.01" value="0" data-dev="scrub" aria-label="Tempo" />
+      <output data-dev="time">0.00</output>
+      <select data-dev="speed" aria-label="Velocidade">
+        <option value="1">1×</option>
+        <option value="0.5">0,5×</option>
+        <option value="0.25">0,25×</option>
+      </select>
+      <label><input type="checkbox" data-dev="safe" /> Zona segura</label>
+    </div>
+  </body>
+</html>
+
+<style>
+  :global(.is-embed) .dev, :global(.is-embed) [data-dev="again"], :global(.is-embed) astro-dev-toolbar { display: none !important; }
+  body { min-height: 100dvh; background: #050608; }
+  /* the 9:16 frame, as big as the window allows */
+  .film-page { display: grid; place-items: center; height: 100dvh; padding: 0; }
+  /* fixed-format versions (v1, 9:16) keep their frame; landscape versions fill the window */
+  .film-page :global(.brand-film:not([data-fluid])) { height: min(100dvh, 100vw * 16 / 9); width: auto; }
+  .film-page :global(.brand-film[data-fluid]) { width: 100vw; height: 100dvh; }
+  .dev {
+    position: fixed; left: 12px; top: 12px; z-index: 10; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    max-width: calc(100vw - 24px); padding: 6px 10px; border-radius: 999px; background: rgb(14 17 22 / 85%);
+    color: #fbfbfa; font: 500 12px/1 var(--font-sans); opacity: 0.3; transition: opacity .2s;
+  }
+  .dev:hover, .dev:focus-within { opacity: 1; }
+  .dev button, .dev select { font: inherit; color: inherit; background: rgb(255 255 255 / 12%); border: 0; border-radius: 999px; padding: 6px 10px; cursor: pointer; }
+  .dev input[type="range"] { width: min(36vw, 320px); accent-color: #fbfbfa; }
+  .dev output { min-width: 3.5em; font-variant-numeric: tabular-nums; }
+  .dev label { display: flex; gap: 4px; align-items: center; cursor: pointer; }
+</style>
+
+<script>
+  type Film = { play(from?: number): void; seek(t: number): void; pause(): void; resume(): void; setSpeed(v: number): void; duration: number };
+  const root = document.querySelector<HTMLElement & { film?: Film }>('.brand-film')!;
+  const $ = <T extends HTMLElement>(name: string) => document.querySelector<T>(`[data-dev="${name}"]`)!;
+  const scrub = $<HTMLInputElement>('scrub');
+  const pause = $<HTMLButtonElement>('pause');
+  let playing = true;
+  const setPlaying = (value: boolean) => {
+    playing = value;
+    pause.textContent = playing ? 'Pausa' : 'Continuar';
+  };
+
+  const ready = () => {
+    const film = root.film!;
+    scrub.max = String(film.duration);
+    root.addEventListener('film:time', event => {
+      const t = (event as CustomEvent<number>).detail;
+      scrub.value = String(t);
+      $('time').textContent = t.toFixed(2);
+    });
+    root.addEventListener('film:done', () => setPlaying(false));
+    $('replay').addEventListener('click', () => { setPlaying(true); film.play(0); });
+    pause.addEventListener('click', () => {
+      if (!playing && Number(scrub.value) >= film.duration) { setPlaying(true); return film.play(0); }
+      setPlaying(!playing);
+      if (playing) film.resume();
+      else film.pause();
+    });
+    scrub.addEventListener('input', () => { setPlaying(false); film.seek(Number(scrub.value)); });
+    $<HTMLSelectElement>('speed').addEventListener('change', event => film.setSpeed(Number((event.target as HTMLSelectElement).value)));
+    $<HTMLInputElement>('safe').addEventListener('change', event => root.classList.toggle('show-safe', (event.target as HTMLInputElement).checked));
+  };
+  $<HTMLSelectElement>('version').addEventListener('change', event => (location.href = (event.target as HTMLSelectElement).value));
+  if (root.film) ready();
+  else document.fonts.ready.then(() => requestAnimationFrame(ready));
+</script>
